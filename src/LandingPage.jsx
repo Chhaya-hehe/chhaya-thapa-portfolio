@@ -99,7 +99,7 @@ function LandingNavigation() {
           <a href="#about">Services</a>
           <a href="#projects">Work</a>
           <a href="#journey">Process</a>
-          <a className="landing-nav-portfolio" href="/portfolio">Portfolio <span aria-hidden="true">↗</span></a>
+          <Link className="landing-nav-portfolio" to="/portfolio">Portfolio <span aria-hidden="true">↗</span></Link>
         </nav>
       </div>
     </header>
