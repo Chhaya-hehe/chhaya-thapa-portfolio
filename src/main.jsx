@@ -128,11 +128,31 @@ function ContactPage() {
     document.body.classList.add('contact-page-body');
     const form = document.getElementById('projectInquiryForm');
     const status = document.getElementById('formStatus');
-    const onSubmit = (event) => {
+    const onSubmit = async (event) => {
       event.preventDefault();
-      if (!form.reportValidity()) return;
-      status.textContent = 'Thanks! Your inquiry is ready to send from your email app.';
-      form.reset();
+      if (!form?.reportValidity() || !status) return;
+
+      const submitButton = form.querySelector('.form-submit');
+      if (submitButton) submitButton.disabled = true;
+      status.textContent = 'Sending your inquiry…';
+
+      try {
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'The inquiry could not be sent.');
+        }
+        status.textContent = 'Thanks! Your inquiry has been sent successfully.';
+        form.reset();
+      } catch {
+        status.textContent = 'Your inquiry could not be sent. Please try again or email Chhayathapa04@gmail.com.';
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
     };
     form?.addEventListener('submit', onSubmit);
     return () => {
